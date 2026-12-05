@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Extension dev page</title>
+        <style>
+            body {
+                margin: 0;
+            }
+            #earth {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+            }
+            #panel {
+                position: absolute;
+                top: 10px;
+                left: 10px;
+                z-index: 1;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="earth"></div>
+        <div id="panel">
+            <button id="add">Add</button>
+            <button id="remove">Remove</button>
+        </div>
+        <script type="module" src="./dev.ts"></script>
+    </body>
+</html>
