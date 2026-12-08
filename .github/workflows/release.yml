@@ -1,6 +1,7 @@
 name: Release
 
-# Publishes the package when its version is not on npm yet and makes the GitHub release v<version>
+# Publishes the package when its version is not on npm yet and makes the GitHub release v<version>.
+# npm trusted publishing: no token, the package settings on npmjs.com trust this workflow.
 on:
     push:
         branches: [main]
@@ -8,6 +9,7 @@ on:
 
 permissions:
     contents: write
+    id-token: write
 
 concurrency:
     group: release
@@ -21,12 +23,13 @@ jobs:
               with:
                   node-version: 22
                   registry-url: https://registry.npmjs.org
+            # trusted publishing needs npm 11.5.1 or newer
+            - run: npm install -g npm@latest
             - run: npm install
             - run: npm run build
             - name: Publish
               shell: bash
               env:
-                  NODE_AUTH_TOKEN: ${{ secrets.OPENGLOBUS_EXT_MY_PLANET_NPM_RELEASE }}
                   GH_TOKEN: ${{ github.token }}
               run: |
                   set -e
