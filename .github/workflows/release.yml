@@ -1,0 +1,53 @@
+name: Release
+
+# Publishes the package when its version is not on npm yet and makes the GitHub release v<version>
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: release
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  registry-url: https://registry.npmjs.org
+            - run: npm install
+            - run: npm run build
+            - name: Publish
+              shell: bash
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  set -e
+                  NAME=$(node -p "require('./package.json').name")
+                  VERSION=$(node -p "require('./package.json').version")
+                  if [ "$(npm view "$NAME@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
+                      echo "$NAME $VERSION is already on npm"
+                      exit 0
+                  fi
+                  NPM_TAG=latest
+                  if [[ "$VERSION" == *"-"* ]]; then
+                      NPM_TAG=next
+                  fi
+                  # A staged version waits for approval on npmjs.com, npm view doesn't see it yet
+                  if ! OUT=$(npm publish --access public --tag "$NPM_TAG" 2>&1); then
+                      echo "$OUT"
+                      if grep -q "previously staged" <<< "$OUT"; then
+                          echo "::warning::$NAME $VERSION is staged, approve it on npmjs.com"
+                          exit 0
+                      fi
+                      exit 1
+                  fi
+                  echo "$OUT"
+                  gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes "$NAME $VERSION"
