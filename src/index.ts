@@ -1,2 +1,10 @@
-export type { IHelloExports } from "./extension";
+export type { IMyPlanetExports } from "./extension";
+export type { IMyPlanetTerrainParams } from "./MyPlanetTerrain";
+export type { IMyPlanetLayerParams } from "./MyPlanetLayer";
+export type { IMyPlanetSurfaceParams } from "./myPlanetField";
+export { MyPlanetTerrain } from "./MyPlanetTerrain";
+export { MyPlanetLayer } from "./MyPlanetLayer";
+export { MY_PLANET_ATMOSPHERE } from "./atmosphere";
+export { MY_PLANET_ELLIPSOID, MY_PLANET_RADIUS } from "./ellipsoid";
+export type { MyPlanetAtmosphereParams } from "./atmosphere";
 export { default } from "./extension";

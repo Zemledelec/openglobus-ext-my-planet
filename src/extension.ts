@@ -1,38 +1,27 @@
-import { defineExtension, Entity, Vector, version } from "@openglobus/og";
-import type { ExtensionHost } from "@openglobus/og";
+import { defineExtension } from "@openglobus/og";
+import { MyPlanetTerrain } from "./MyPlanetTerrain";
+import { MyPlanetLayer } from "./MyPlanetLayer";
+import { MY_PLANET_ATMOSPHERE } from "./atmosphere";
+import { MY_PLANET_ELLIPSOID } from "./ellipsoid";
 
 declare const __VERSION__: string;
 declare const __OG_RANGE__: string;
 
-export interface IHelloExports {
-    layer: Vector;
+export interface IMyPlanetExports {
+    MyPlanetTerrain: typeof MyPlanetTerrain;
+    MyPlanetLayer: typeof MyPlanetLayer;
+    MY_PLANET_ATMOSPHERE: typeof MY_PLANET_ATMOSPHERE;
+    MY_PLANET_ELLIPSOID: typeof MY_PLANET_ELLIPSOID;
 }
 
-export default defineExtension<IHelloExports>({
-    id: "author.hello",
+export default defineExtension<IMyPlanetExports>({
+    id: "zemledelec.my-planet",
     version: __VERSION__,
     og: __OG_RANGE__,
     extensionApi: "^1",
 
-    activate(host: ExtensionHost): IHelloExports {
-        const layer = new Vector("Hello", {
-            entities: [
-                new Entity({
-                    lonlat: [0, 0, 0],
-                    label: { text: "Hello, world!", size: 40, color: "white", outline: 2 }
-                })
-            ]
-        });
-
-        host.globe?.planet.addLayer(layer);
-
-        console.log("Hello, world! og", version);
-
-        return { layer };
-    },
-
-    deactivate(host: ExtensionHost) {
-        host.get<IHelloExports>("author.hello")?.exports?.layer.remove();
-        console.log("Goodbye, world!");
+    // The extension only gives the terrain and layer classes, the ellipsoid and the atmosphere parameters
+    activate(): IMyPlanetExports {
+        return { MyPlanetTerrain, MyPlanetLayer, MY_PLANET_ATMOSPHERE, MY_PLANET_ELLIPSOID };
     }
 });

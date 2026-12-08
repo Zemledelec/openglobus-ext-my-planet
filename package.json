@@ -1,7 +1,7 @@
 {
-    "name": "openglobus-ext-hello",
+    "name": "openglobus-ext-my-planet",
     "version": "1.0.0",
-    "description": "Hello world extension for OpenGlobus",
+    "description": "Moon-like planet terrain with craters for OpenGlobus",
     "type": "module",
     "license": "Apache-2.0",
     "keywords": [
