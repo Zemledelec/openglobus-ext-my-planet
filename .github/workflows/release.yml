@@ -26,7 +26,7 @@ jobs:
             - name: Publish
               shell: bash
               env:
-                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+                  NODE_AUTH_TOKEN: ${{ secrets.OPENGLOBUS_EXT_MY_PLANET_NPM_RELEASE }}
                   GH_TOKEN: ${{ github.token }}
               run: |
                   set -e
